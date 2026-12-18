@@ -9,14 +9,14 @@
 body {
   background: #111827;
   color: white;
-  font-family: Arial;
+  font-family: Arial, sans-serif;
   text-align: center;
   padding-top: 25vh;
 }
 button {
   background: #16a34a;
   color: white;
-  border: 0;
+  border: none;
   border-radius: 25px;
   padding: 30px 45px;
   font-size: 30px;
@@ -46,8 +46,10 @@ async function ring() {
         body: new URLSearchParams({
           token: APP_TOKEN,
           user: USER_KEY,
-          title: "Bedroom Doorbell",
-          message: "Someone is at your bedroom door! 🔔"
+          title: "🚪 Bedroom Doorbell",
+          message: "Someone is at your bedroom door!",
+          url: "https://api.pushcut.io/5xeboxZp1C9hnPAUVqw4F/notifications/Bedroom%20Doorbell",
+url_title: "OPEN DOORBELL",
         })
       }
     );
@@ -55,7 +57,7 @@ async function ring() {
     const result = await response.json();
 
     status.textContent = result.status === 1
-      ? "Notification sent! 🔔"
+      ? "Doorbell notification sent! 🔔"
       : "Error: " + JSON.stringify(result.errors);
 
   } catch (error) {
